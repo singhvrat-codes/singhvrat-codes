@@ -11,8 +11,8 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 640px)" srcset="./profile-overview-compact.png" />
-    <img src="./profile-overview.png" width="960" alt="GitHub snapshot, 29 November 2026: 236 contributions in the last year, six public repositories, zero stars and forks. Public project languages by code size: JavaScript 89%, TypeScript 5.8%, CSS 1.7%, Java 1%, Monkey C 0.9%, other 1.6%." />
+    <source media="(max-width: 640px)" srcset="./profile-overview-compact.png?v=2" />
+    <img src="./profile-overview.png?v=2" width="960" alt="GitHub snapshot, 29 November 2026: 171 contributions in the last year, six public repositories, zero stars and forks. Public project languages by code size: JavaScript 89%, TypeScript 5.8%, CSS 1.7%, Java 1%, Monkey C 0.9%, other 1.6%." />
   </picture>
 </p>
 

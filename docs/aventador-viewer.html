@@ -29,7 +29,7 @@
   button:hover { background: #282f3a; }
   button[aria-pressed=true] { background: #f0b975; border-color: #f0b975; color: #19120f; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
-  .stage { position: relative; height: clamp(340px, 66vh, 800px); isolation: isolate; touch-action: none;
+  .stage { position: relative; height: clamp(325px, calc(100svh - 294px), 800px); isolation: isolate; touch-action: none;
     background: radial-gradient(ellipse at 49% 42%, #3a3033 0%, #252630 39%, #12161e 88%);
     overflow: hidden; cursor: grab; }
   .stage:active { cursor: grabbing; }
@@ -45,8 +45,10 @@
   .hint { margin-left: auto; }
   .credit { margin: 12px 1px 0; }
   .credit a { color: #dedbe4; text-underline-offset: 2px; }
-  .panel:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; }
-  .panel:fullscreen .stage { flex: 1 1 auto; height: auto; min-height: 0; }
+  .panel:fullscreen, .panel.expanded { display: flex; flex-direction: column; border: 0; border-radius: 0; }
+  .panel.expanded { position: fixed; inset: 0; z-index: 2; }
+  body.viewer-expanded { overflow: hidden; }
+  .panel:fullscreen .stage, .panel.expanded .stage { flex: 1 1 auto; height: auto; min-height: 0; }
   @media (max-width: 640px) {
     main { width: calc(100% - 24px); margin-top: 18px; }
     .page-head { display: grid; align-items: start; gap: 9px; margin-bottom: 16px; }
@@ -195,16 +197,43 @@
   $('zoom-out').onclick = () => zoom(1 / 1.2);
   for (const preset of presets) preset.onclick = () => selectView(preset.dataset.view);
   const fullscreen = $('fullscreen');
-  fullscreen.hidden = !document.fullscreenEnabled;
-  fullscreen.onclick = async () => {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await panel.requestFullscreen();
-  };
-  document.addEventListener('fullscreenchange', () => {
-    const active = document.fullscreenElement === panel;
-    fullscreen.setAttribute('aria-pressed', active);
-    fullscreen.textContent = active ? 'Exit full screen' : 'Full screen';
+  function syncFullscreen() {
+    const native = document.fullscreenElement === panel;
+    const expanded = panel.classList.contains('expanded');
+    fullscreen.setAttribute('aria-pressed', native || expanded);
+    fullscreen.textContent = native ? 'Exit full screen' : expanded ? 'Exit expanded view' : 'Full screen';
     requestDraw();
+  }
+  function expandInPage(expanded) {
+    panel.classList.toggle('expanded', expanded);
+    document.body.classList.toggle('viewer-expanded', expanded);
+    syncFullscreen();
+  }
+  fullscreen.onclick = async () => {
+    if (panel.classList.contains('expanded')) {
+      expandInPage(false);
+      return;
+    }
+    if (document.fullscreenElement === panel) {
+      await document.exitFullscreen();
+      return;
+    }
+    if (document.fullscreenEnabled && panel.requestFullscreen) {
+      try {
+        await panel.requestFullscreen();
+        return;
+      } catch {
+        // Some embedded browsers deny native fullscreen but allow an in-page expanded view.
+      }
+    }
+    expandInPage(true);
+  };
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && panel.classList.contains('expanded')) {
+      expandInPage(false);
+      fullscreen.focus();
+    }
   });
   stage.onpointerdown = e => {
     if (e.button !== 0) return;
@@ -378,9 +407,9 @@
         if (rgba[i + 3] < 30) continue;
         const [r, g, b] = [rgba[i], rgba[i+1], rgba[i+2]];
         const lum = (.24*r + .61*g + .15*b) / 255;
-        const shade = clamp(Math.round(1 + 8 * Math.pow(Math.max(lum, r / 430), .68)), 1, 9);
-        ctx.fillStyle = r > g * 1.45 ? `rgb(${Math.min(255, r + 72)} ${g + 81} ${b + 85})`
-          : `rgb(${r * .69 + 78} ${g * .68 + 86} ${b * .64 + 103})`;
+        const shade = clamp(Math.round(2 + 8 * Math.pow(Math.max(lum, r / 395), .66)), 1, 9);
+        ctx.fillStyle = r > g * 1.45 ? `rgb(${Math.min(255, r + 87)} ${g + 92} ${b + 94})`
+          : `rgb(${r * .72 + 92} ${g * .71 + 101} ${b * .65 + 116})`;
         ctx.fillText(symbols[shade], (x + .5) * cw, (y + .52) * ch, cw + 1);
       }
     }
@@ -438,7 +467,7 @@
       gl.depthMask(true);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const target = [0, .55, 0];
-      const distance = 5.05 * Math.max(1, 1.53 / aspect) / state.zoom;
+      const distance = 4.86 * Math.max(1, 1.53 / aspect) / state.zoom;
       const eye = [distance * Math.cos(state.pitch) * Math.sin(state.yaw),
         target[1] + distance * Math.sin(state.pitch),
         distance * Math.cos(state.pitch) * Math.cos(state.yaw)];

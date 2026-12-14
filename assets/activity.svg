@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="100" viewBox="0 0 1000 100" font-family="Consolas,monospace">
+    <defs><linearGradient id="a"><stop stop-color="#63f6d0"/><stop offset=".52" stop-color="#89caff"/><stop offset="1" stop-color="#bd9aff"/></linearGradient>
+    <radialGradient id="b" cx=".83" cy=".32" r=".8"><stop stop-color="#292455"/><stop offset="1" stop-color="#090e20"/></radialGradient></defs>
+    <style>@media(prefers-reduced-motion:no-preference){.pulse{animation:glow 3s ease-in-out infinite alternate}@keyframes glow{from{opacity:.4}to{opacity:1}}}</style>
+    <rect x="0" y="0" width="1000" height="100" rx="19" fill="url(#b)"/><text x="35" y="58" font-size="21" fill="#63f6d0" >GitHub activity will appear after the first workflow run.</text></svg>

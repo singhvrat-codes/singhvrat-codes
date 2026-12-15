@@ -19,7 +19,12 @@ Right now I'm exploring authentication, database design and deployment with Dock
 ## Projects
 
 <!-- projects:start -->
-[Explore my public repositories ↗](https://github.com/singhvrat-codes?tab=repositories)
+| Recently updated | Language | Stars |
+|:---|:---|---:|
+| [DayMark](https://github.com/singhvrat-codes/DayMark) | JavaScript | 0 |
+| [City-Healer](https://github.com/singhvrat-codes/City-Healer) | TypeScript | 0 |
+| [proofescrow](https://github.com/singhvrat-codes/proofescrow) | JavaScript | 0 |
+| [proofescrow-backend](https://github.com/singhvrat-codes/proofescrow-backend) | JavaScript | 0 |
 <!-- projects:end -->
 
 ## Activity

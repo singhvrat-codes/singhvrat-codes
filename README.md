@@ -21,10 +21,10 @@ Right now I'm exploring authentication, database design and deployment with Dock
 <!-- projects:start -->
 | Recently updated | Language | Stars |
 |:---|:---|---:|
+| [Git-Learning](https://github.com/singhvrat-codes/Git-Learning) | — | 0 |
 | [DayMark](https://github.com/singhvrat-codes/DayMark) | JavaScript | 0 |
 | [City-Healer](https://github.com/singhvrat-codes/City-Healer) | TypeScript | 0 |
 | [proofescrow](https://github.com/singhvrat-codes/proofescrow) | JavaScript | 0 |
-| [proofescrow-backend](https://github.com/singhvrat-codes/proofescrow-backend) | JavaScript | 0 |
 <!-- projects:end -->
 
 ## Activity
